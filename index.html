@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧监管平台</title>
+  <script src="./public/config.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 0px;
+    }
+
+    html {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    #playerUI {
+      height: 100vh !important;
+      position: absolute !important;
+      top: 0 !important;
+      z-index: -3 !important;
+    }
+
+    #app {
+      margin: 0;
+      padding: 0;
+      z-index: 99;
+      width: 0px;
+    }
+
+    #controls {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

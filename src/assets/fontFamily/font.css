@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'PangMenZhengDao3';
+  src: url('./PangMenZhengDao3.ttf');
+}
+@font-face {
+  font-family: 'SourceHanSansCNMedium';
+  src: url('./SourceHanSansCNMedium.ttf');
+}
+@font-face {
+  font-family: 'BebasRegular';
+  src: url('./BebasRegular.ttf');
+}
+@font-face {
+  font-family: 'SourceHanSansCNBold';
+  src: url('./SourceHanSansCNBold.ttf');
+}
+@font-face {
+  font-family: 'SourceHanSansCNRegular';
+  src: url('./SourceHanSansCNRegular.ttf');
+}
+@font-face {
+  font-family: 'MiSans';
+  src: url('./MiSans.ttf');
+}
