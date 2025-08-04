@@ -13,7 +13,7 @@ const instance = axios.create({
 instance.interceptors.request.use(
   (config) => {
     // 在发送请求之前做些什么
-    console.log(config);
+    // console.log(config);
     return config;
   },
   (error) => {

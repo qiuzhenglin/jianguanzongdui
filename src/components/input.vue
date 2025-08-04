@@ -1,6 +1,6 @@
 <template>
   <div class="input-jiansuo">
-    <el-select v-model="inputval" clearable placeholder="全部" class="select">
+    <el-select v-model="inputval" clearable placeholder="北京市监管总队/北京市拘留所" class="select">
       <el-option
         v-for="item in slectOption"
         :key="item.value"
@@ -16,7 +16,7 @@ import { ref, onMounted, reactive, defineProps, watch, defineEmits } from "vue";
 import useUserInfoStore from "@/store/store"; //引入仓库
 import { storeToRefs } from "pinia"; //引入pinia转换
 const userInfoStore = useUserInfoStore();
-const { slectOption, inputval } = storeToRefs(userInfoStore); // 响应式数据
+const { slectOption, inputval,coding } = storeToRefs(userInfoStore); // 响应式数据
 </script>
 
 <style lang="scss" scoped>

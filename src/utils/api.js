@@ -21,9 +21,9 @@ export function getToken(data) {
     data
   });
 }
-export function getList(params) {
+export function getjyglList(params) {
   return instance({
-    url: "/pam/screen/jydt/ajfbTop5",
+    url: "/pam/screen/jydt/jygl",
     method: "get",    
     headers: {
       'Content-Type': 'application/json'

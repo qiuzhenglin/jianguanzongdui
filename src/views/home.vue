@@ -5,7 +5,7 @@
     <Left class="left"></Left>
     <Right class="right"></Right>
     <Bottom class="bottom"></Bottom>
-    <!-- <contentTop class="content-top"></contentTop> -->
+    <contentTop class="content-top"></contentTop>
     <div class="title">北京监管总队数字孪生平台</div>
     <div class="left-img">
       <img src="../assets/img/左边框@2x.webp" alt="" />
@@ -29,7 +29,6 @@
 
 <script setup>
 import { onMounted, ref, watch, provide } from "vue";
-import { getList } from "../utils/api";
 import {
   Config,
   Flags,
@@ -47,9 +46,7 @@ import contentTop from "../components/contenttop.vue";
 onMounted(() => {
   // initUrl();
   // initPixel();
-  getList({ code: "" }).then((res) => {
-    console.log(res);
-  });
+
 });
 const initUrl = () => {
   console.log(config.ip);

@@ -27,37 +27,45 @@
       <div class="content-1">
         <div class="content-text">当前羁押总数</div>
         <div class="numzong">
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
+          <div v-for="(item, index) in jyzs" :key="index">{{ item }}</div>
         </div>
         <div class="content-img">
           <div class="content-img-1">
             <div class="content-img-img">
               <img src="../assets/img/男性@2x.webp" alt="" />
             </div>
-            <div class="content-img-text1">328</div>
-            <div class="content-img-text2">76%</div>
+            <div class="content-img-text1">{{ jyazongshuData?.man_count }}</div>
+            <div class="content-img-text2">
+              {{ jyazongshuData?.manPercent }}%
+            </div>
           </div>
           <div class="content-img-2">
             <div class="content-img-img">
               <img src="../assets/img/女性@2x.webp" alt="" />
             </div>
-            <div class="content-img-text1">328</div>
-            <div class="content-img-text2">76%</div>
+            <div class="content-img-text1">
+              {{ jyazongshuData?.woman_count }}
+            </div>
+            <div class="content-img-text2">
+              {{ jyazongshuData?.womanPercent }}%
+            </div>
           </div>
         </div>
       </div>
       <div class="content-2">
         <div class="content-2-text-box">
           <div class="content-2-text-box-1">收押</div>
-          <div class="content-2-text-box-2">28</div>
-          <div class="content-2-text-box-3">较昨日<span>+5</span></div>
+          <div class="content-2-text-box-2">{{ dayData?.sy }}</div>
+          <div class="content-2-text-box-3">
+            较昨日<span>+{{ dayData?.compareSy }}</span>
+          </div>
         </div>
         <div class="content-2-text-box">
           <div class="content-2-text-box-1">出所</div>
-          <div class="content-2-text-box-2">28</div>
-          <div class="content-2-text-box-3">较昨日<span>+5</span></div>
+          <div class="content-2-text-box-2">{{ dayData?.cs }}</div>
+          <div class="content-2-text-box-3">
+            较昨日<span>+{{ dayData?.compareCs }}</span>
+          </div>
         </div>
         <div id="echarts1"></div>
       </div>
@@ -86,8 +94,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, nextTick } from "vue";
 import * as echarts from "echarts";
+import useUserInfoStore from "@/store/store"; //引入仓库
+import { storeToRefs } from "pinia"; //引入pinia转换
+const userInfoStore = useUserInfoStore();
+const { coding } = storeToRefs(userInfoStore); // 响应式数据
+import { getjyglList } from "../utils/api";
 import Input from "../components/input.vue";
 const nowClientWidth = ref(document.documentElement.clientWidth);
 const activevalue = ref("1");
@@ -95,7 +108,14 @@ const option1 = ref({});
 const option2 = ref({});
 const option3 = ref({});
 const option4 = ref({});
+const jyazongshuData = ref();
+const jyzs = ref([]);
+const dayData = ref();
+const weekData = ref();
+const monthData = ref();
+const yrb = ref('')
 onMounted(() => {
+  getList();
   document.getElementById("echarts1").removeAttribute("_echarts_instance_");
   document.getElementById("echarts2").removeAttribute("_echarts_instance_");
   document.getElementById("echarts3").removeAttribute("_echarts_instance_");
@@ -104,12 +124,13 @@ onMounted(() => {
   const myChart2 = echarts.init(document.getElementById("echarts2"));
   const myChart3 = echarts.init(document.getElementById("echarts3"));
   const myChart4 = echarts.init(document.getElementById("echarts4"));
+  console.log(yrb.value)
   option1.value = {
     title: {
-      text: "85%",
+      text: `${yrb.value}%`,
       subtext: "押容比",
       left: "46%",
-      top: "25%",
+      top: "30%",
       textAlign: "center",
       textStyle: {
         fontSize: nowSize(15),
@@ -239,7 +260,6 @@ onMounted(() => {
       // alwaysShowContent: true,
       // 自定义提示框内容
       formatter: (data) => {
-        console.log("parma", data);
         let str = "";
         data.reverse().forEach((item) => {
           str =
@@ -958,10 +978,10 @@ onMounted(() => {
     //保持最新的option，否则只能刷新浏览器才能自适应
     let options1 = {
       title: {
-        text: "85%",
+      text: `${yrb.value}%`,
         subtext: "押容比",
         left: "46%",
-        top: "25%",
+        top: "30%",
         textAlign: "center",
         textStyle: {
           fontSize: nowSize(15),
@@ -1815,6 +1835,18 @@ const nowSize = (val, initWidth = 2560) => {
 const activeFn = (val) => {
   activevalue.value = val;
 };
+const getList = () => {
+  getjyglList({ code: coding.value }).then((res) => {
+    if (res.status == 200) {
+      jyazongshuData.value = res.data;
+      dayData.value = res.data.day;
+      weekData.value = res.data.week;
+      monthData.value = res.data.month;
+      jyzs.value = jyazongshuData.value.jyzs.toString().split("");
+      yrb.value = res.data.yrbPercent
+    }
+  });
+};
 </script>
 
 <style lang="scss" scoped>
@@ -1860,7 +1892,7 @@ const activeFn = (val) => {
           width: 60px;
           height: 18px;
           border: 1px solid rgba(26, 192, 235, 0.3);
-          background: rgba(35,89,137,1);
+          background: rgba(35, 89, 137, 1);
           font-size: 10px;
           color: #cdebfe;
           text-align: center;
@@ -1886,7 +1918,7 @@ const activeFn = (val) => {
           text-align: center;
           line-height: 18px;
           cursor: pointer;
-          background: rgba(35,89,137,1);
+          background: rgba(35, 89, 137, 1);
         }
         .title-item-active::after {
           content: ""; /* 必须添加content属性*/
@@ -1913,10 +1945,10 @@ const activeFn = (val) => {
         color: rgba(0, 234, 255, 1);
       }
       .numzong {
-        width: 140px;
+        width: 200px;
         height: 40px;
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         div {
           width: 40px;
           height: 40px;
@@ -1926,6 +1958,7 @@ const activeFn = (val) => {
           font-size: 35px;
           line-height: 40px;
           text-align: center;
+          margin: 0 5px 0 5px;
         }
       }
       .content-img {
@@ -1945,6 +1978,7 @@ const activeFn = (val) => {
             }
           }
           .content-img-text1 {
+            // width: 10px;
             color: rgba(43, 95, 218, 1);
             font-size: 14px;
           }

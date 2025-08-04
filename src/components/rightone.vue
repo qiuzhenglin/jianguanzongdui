@@ -399,7 +399,6 @@ onMounted(() => {
           padding: [5, 0, 0, 0],
         },
         formatter: function (val) {
-          console.log(val);
           var strs = val.split(""); //字符串数组
           var str = "";
           for (var i = 0, s; (s = strs[i++]); ) {

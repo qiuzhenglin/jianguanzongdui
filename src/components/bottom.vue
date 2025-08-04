@@ -31,22 +31,29 @@ import useUserInfoStore from "@/store/store"; //引入仓库
 import { storeToRefs } from "pinia"; //引入pinia转换
 // import router from "../router/index";
 const userInfoStore = useUserInfoStore();
-const { btnvalue } = storeToRefs(userInfoStore); // 响应式数据
-import { useRouter } from 'vue-router'
-const router = useRouter()
+const { btnvalue, contentBtnShow1, contentBtnShow2 } =
+  storeToRefs(userInfoStore); // 响应式数据
+import { useRouter } from "vue-router";
+const router = useRouter();
 const tabBtn = (val) => {
   btnvalue.value = val;
   if (val == "1") {
+    contentBtnShow1.value = true;
+    contentBtnShow2.value = false;
     router.push({
       name: "home",
     });
   }
   if (val == "2") {
+    contentBtnShow1.value = true;
+    contentBtnShow2.value = false;
     router.push({
       name: "anquansituation",
     });
   }
   if (val == "3") {
+    contentBtnShow1.value = true;
+    contentBtnShow2.value = false;
     router.push({
       name: "devicesituation",
     });

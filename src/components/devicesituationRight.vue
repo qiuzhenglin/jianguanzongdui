@@ -17,19 +17,12 @@
             />
           </div>
           <div class="input-2-2">
-            <el-select
-              v-model="inputval"
-              clearable
-              placeholder="请选择"
-              class="select"
-            >
-              <el-option
-                v-for="item in slectOption"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
+            <el-tree-select
+              v-model="value"
+              :data="data"
+              :render-after-expand="false"
+              show-checkbox
+            />
           </div>
         </div>
         <div class="titlt-list-box">
@@ -79,6 +72,44 @@
       </div>
     </div>
     <timer></timer>
+    <div class="shebeiListDialog" v-if="popoverShow">
+      <div class="titlte-box">
+        <div class="title-text">设备详情</div>
+        <div class="title-img" @click="close()">
+          <img src="../assets/img/关闭弹窗-默认@2x.webp" alt="" />
+        </div>
+      </div>
+      <div class="content-jiankong-box">
+        <div class="video"></div>
+        <div class="video-list-box">
+          <div class="video-list-title">
+            <div></div>
+            <div>基本信息</div>
+          </div>
+          <div class="video-list">
+            <div class="title-box">
+              <div>设备名称：</div>
+              <div>所属区域：</div>
+              <div>设备ID：</div>
+              <div>设备IP：</div>
+              <div>设备型号：</div>
+              <div>设备状态：</div>
+            </div>
+            <div class="title-text">
+              <div>东二监区-东2管教室2-西</div>
+              <div>三看-东二监区-东2管教室-西</div>
+              <div>100028398439749</div>
+              <div>195.14.66.208.2</div>
+              <div>GB28181</div>
+              <div>
+                <div class="cirle"></div>
+                <div class="status">在线</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -88,9 +119,96 @@ import * as echarts from "echarts";
 import { Search } from "@element-plus/icons-vue";
 import { Vue3SeamlessScroll } from "vue3-seamless-scroll";
 import timer from "../components/timer.vue";
+import useUserInfoStore from "@/store/store"; //引入仓库
+import { storeToRefs } from "pinia"; //引入pinia转换
+const userInfoStore = useUserInfoStore();
+const { popoverShow } = storeToRefs(userInfoStore); // 响应式数据
 import { useRouter } from "vue-router";
 const router = useRouter();
 const activeIndex = ref(null);
+const value = ref();
+const shebeiListDialogData = ref({
+  name: "",
+  tdr: "",
+  id: "",
+  ip: "",
+  xinghao: "",
+  status: "",
+});
+const data = [
+  {
+    value: "1",
+    label: "Level one 1",
+    children: [
+      {
+        value: "1-1",
+        label: "Level two 1-1",
+        children: [
+          {
+            value: "1-1-1",
+            label: "Level three 1-1-1",
+          },
+          {
+            value: "1-1-2",
+            label: "Level three 1-1-2",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    value: "2",
+    label: "Level one 2",
+    children: [
+      {
+        value: "2-1",
+        label: "Level two 2-1",
+        children: [
+          {
+            value: "2-1-1",
+            label: "Level three 2-1-1",
+          },
+        ],
+      },
+      {
+        value: "2-2",
+        label: "Level two 2-2",
+        children: [
+          {
+            value: "2-2-1",
+            label: "Level three 2-2-1",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    value: "3",
+    label: "Level one 3",
+    children: [
+      {
+        value: "3-1",
+        label: "Level two 3-1",
+        children: [
+          {
+            value: "3-1-1",
+            label: "Level three 3-1-1",
+          },
+        ],
+      },
+      {
+        value: "3-2",
+        label: "Level two 3-2",
+        children: [
+          {
+            value: "3-2-1",
+            label: "Level three 3-2-1",
+          },
+        ],
+      },
+    ],
+  },
+];
 const listData = ref([
   {
     id: 1,
@@ -253,25 +371,14 @@ const listData = ref([
     status: "在线",
   },
 ]);
-const slectOption = ref([
-  {
-    value: "东二监区-东2管教室1-西",
-    label: "东二监区-东2管教室1-西",
-  },
-  {
-    value: "东二监区-东2管教室2-西",
-    label: "东二监区-东2管教室2-西",
-  },
-  {
-    value: "东二监区-东2管教室3-西",
-    label: "东二监区-东2管教室3-西",
-  },
-]);
-const inputval = ref("");
 const input2 = ref("");
 onMounted(() => {});
 const tabBarProps = (id) => {
   activeIndex.value = `item${id}`;
+  popoverShow.value = true;
+};
+const close = () => {
+  popoverShow.value = false;
 };
 const shishiyulanFn = () => {
   router.push({
@@ -289,6 +396,30 @@ const shishiyulanFn = () => {
   background: transparent;
   color: #ffffff;
 }
+// ::v-deep .el-scrollbar {
+//   width: 411px !important;
+//   background: #04122c;
+//   font-weight: 400;
+//   font-size: 14px;
+//   color: #ffffff;
+//   border: 1px solid rgba(66, 131, 220, 0.8);
+// }
+// .el-tree {
+//   width: 411px !important;
+//   background: transparent;
+// }
+// span {
+//   font-weight: 400;
+//   font-size: 14px;
+//   color: #ffffff;
+// }
+// .el-tree-node__content:hover {
+//   background: transparent;
+// }
+// .el-tree-node:focus > .el-tree-node__content {
+//   background: transparent;
+// }
+
 .right {
   width: 435px;
   height: 943px;
@@ -391,6 +522,8 @@ const shishiyulanFn = () => {
           margin: auto;
           margin-top: 10px;
           ::v-deep .el-select__wrapper {
+            width: 411px;
+            height: 32px;
             background: rgba(4, 18, 44, 1);
             border: 1px solid rgba(66, 131, 220, 0.8);
             box-shadow: none;
@@ -519,7 +652,169 @@ const shishiyulanFn = () => {
       }
     }
   }
+  .shebeiListDialog {
+    width: 983px;
+    height: 444px;
+    position: absolute;
+    background-image: url("../assets/img/监控设备弹窗背景@2x.webp");
+    background-size: 100% 100%;
+    top: 220px;
+    right: 410px;
+    .titlte-box {
+      display: flex;
+      height: 40px;
+      align-items: center;
+      justify-content: space-between;
+      .title-text {
+        line-height: 40px;
+        height: 40px;
+        margin-left: 16px;
+        background-image: -webkit-linear-gradient(
+          #ffffff 30%,
+          rgba(145, 211, 255, 1) 70%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bolder;
+        font-size: 18px;
+      }
+      .title-img {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+        cursor: pointer;
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+    .content-jiankong-box {
+      width: 954px;
+      height: 372px;
+      margin: auto;
+      margin-top: 15px;
+      // border: 1px solid red;
+      display: flex;
+      justify-content: space-between;
+      .video {
+        width: 554px;
+        height: 372px;
+        // border: 1px solid red;
+      }
+      .video-list-box {
+        width: 385px;
+        height: 372px;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-between;
+        .video-list-title {
+          height: 16px;
+          display: flex;
+          align-items: center;
+          :nth-child(1) {
+            width: 5px;
+            height: 16px;
+            background: rgba(13, 114, 207, 1);
+          }
+          :nth-child(2) {
+            height: 16px;
+            line-height: 16px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffffff;
+            margin-left: 12px;
+          }
+        }
+        .video-list {
+          width: 385px;
+          height: 348px;
+          display: flex;
+          .title-box {
+            width: 97px;
+            height: 348px;
+            font-weight: normal;
+            font-size: 14px;
+            color: #95acc2;
+            line-height: 56px;
+            text-align: center;
+            div {
+              width: 97px;
+              height: 58px;
+              border: 1px solid #0b4576;
+              box-sizing: border-box;
+            }
+            :nth-child(3) {
+              letter-spacing: 2px;
+            }
+            :nth-child(4) {
+              letter-spacing: 2px;
+            }
+          }
+          .title-text {
+            width: 288px;
+            height: 348px;
+            div {
+              // width: 288px;
+              height: 58px;
+              font-weight: 400;
+              font-size: 14px;
+              color: #d6f6ff;
+              line-height: 58px;
+              border: 1px solid #0b4576;
+              box-sizing: border-box;
+              padding-left: 10px;
+            }
+            :nth-child(6) {
+              display: flex;
+              align-items: center;
+              .cirle {
+                width: 8px;
+                height: 10px;
+                border-radius: 50%;
+                background: #f5fffd;
+                box-shadow: inset 0px 0px 5px 1px #05b1a3;
+                box-sizing: border-box;
+                border: none;
+              }
+              .status {
+                font-weight: 400;
+                font-size: 14px;
+                color: #05b1a3;
+                line-height: 58px;
+                margin-left: 5px;
+                border: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 </style>
-<style>
-</style>
+<!-- <style>
+.el-scrollbar {
+  width: 411px !important;
+  background: #04122c;
+  font-weight: 400;
+  font-size: 14px;
+  color: #ffffff;
+  border: 1px solid rgba(66, 131, 220, 0.8);
+}
+.el-tree {
+  width: 411px !important;
+  background: transparent;
+}
+span {
+  font-weight: 400;
+  font-size: 14px;
+  color: #ffffff;
+}
+.el-tree-node__content:hover {
+  background: transparent;
+}
+.el-tree-node:focus > .el-tree-node__content {
+  background: transparent;
+}
+</style> -->

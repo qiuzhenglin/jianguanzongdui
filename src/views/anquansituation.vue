@@ -29,7 +29,6 @@
 
 <script setup>
 import { onMounted, ref, watch, provide } from "vue";
-import { getList } from "../utils/api";
 import {
   Config,
   Flags,
@@ -47,9 +46,6 @@ import contentTop from "../components/contenttop.vue";
 onMounted(() => {
   initUrl();
   initPixel();
-  getList({ code: "" }).then((res) => {
-    console.log(res);
-  });
 });
 const initUrl = () => {
   console.log(config.ip);
